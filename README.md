@@ -4,16 +4,16 @@
 
 ## Windows 快速开始
 
-1. 在仓库的 **Releases** 中找到 `v1.0.0`，下载并双击 `DPRAW-Highlight-Recovery-1.0.0.exe`。这是 64 位 Windows 单文件版。
+1. 在 [GitHub Releases](https://github.com/BeefChan/dpraw-highlight-recovery/releases) 中找到 `v1.0.1`，下载并完整解压 `DPRAW-Highlight-Recovery-1.0.1-windows-x64-portable.zip`，双击解压后的 `DPRAW-Highlight-Recovery-1.0.1.exe`。使用时保留旁边的 `_internal` 文件夹。
 2. 拖入一张佳能双核 `.CR2` 或 `.CR3`，也可以点 **选择 RAW**。
 3. 点击 **合成高光**。默认在原片所在目录生成 `原文件名-recovered.dng` 和同名 JSON 报告。可以先指定 **输出文件夹**，遇到同名文件时程序会自动编号。
 4. 在界面上切换 **主帧**、**恢复结果** 和 **差异**，用 **放大高光** 查看同一局部。需要在 Lightroom 对比时，导入新 DNG，并给两张图应用相同的显影设置与曝光调整。
 
-**高级设置**可改融合模式、输出格式、白切阈值或对齐，并保存诊断遮罩。桌面界面采用 Material Design 3 深色样式，版本号可在 **关于** 查看。
+**高级设置**可改融合模式、输出格式、白切阈值或对齐，并保存诊断遮罩。桌面界面采用 Material Design 3 深色样式，**关于** 提供版本号、作者、项目仓库链接及恢复说明。
 
 ## 能恢复多少
 
-双核 RAW 的主帧记录两个子像素的合并信号，暗帧记录一组子像素的信号。主帧白切而暗帧仍有有效测量时，程序把暗帧换算到主帧尺度，用两帧均未饱和的边缘样本校正局部亮度差，并分别处理亮度和色度的过渡。
+双核 RAW 的主帧记录两个子像素的合并信号，暗帧记录一组子像素的信号。主帧达到或超过 ADC（模数转换器）或读出链满量程而白切、同位置的暗帧仍有有效测量时，程序把暗帧换算到主帧尺度，用两帧均未饱和的边缘样本校正局部亮度差，并分别处理亮度和色度的过渡。
 
 **约 1 EV 是暗帧有效余量接近 2× 时的上限。这个流程不提升传感器的物理动态范围。** 两帧在同一位置都饱和时，该位置计为不可恢复。原生 Bayer DNG 为避免强烈伪色，可能对这类区域进行颜色补值，补值会单独计数。
 
@@ -89,8 +89,12 @@ python -m pip install -e ".[gui,native,build]"
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build_windows.ps1
 ```
 
-构建结果位于 `dist/`。融合与对齐位于 [recovery.py](dpraw_recover/recovery.py) 和 [alignment.py](dpraw_recover/alignment.py)，原生提取与 DNG 读写位于 [native.py](dpraw_recover/native.py) 和 [image_io.py](dpraw_recover/image_io.py)。[pipeline.py](dpraw_recover/pipeline.py) 由桌面与命令行共用。
+上述脚本生成供本地使用的单文件 EXE，位于 `dist/`。Windows 便携包与对应第三方源码包的发布说明见 [GITHUB-PUBLISH.md](GITHUB-PUBLISH.md)。
+
+融合与对齐位于 [recovery.py](dpraw_recover/recovery.py) 和 [alignment.py](dpraw_recover/alignment.py)，原生提取与 DNG 读写位于 [native.py](dpraw_recover/native.py) 和 [image_io.py](dpraw_recover/image_io.py)。[pipeline.py](dpraw_recover/pipeline.py) 由桌面与命令行共用。
 
 ## 许可
 
-项目源码许可由维护者另行声明。随附字体和图标的许可证位于 [dpraw_recover/assets](dpraw_recover/assets/)。
+**原作者为 BeefChan。** 项目源码及 Windows EXE 仅限非商业用途，允许修改和免费再分发。分发原版或修改版时，须附带完整许可证、保留版权声明并标注原作者 **BeefChan**。修改版须注明经过修改。详见 [LICENSE](LICENSE)。
+
+随附字体、图标等第三方组件适用各自的许可证。字体和图标的许可证位于 [dpraw_recover/assets](dpraw_recover/assets/)。
