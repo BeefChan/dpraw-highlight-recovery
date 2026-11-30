@@ -2,8 +2,6 @@
 
 **从一张佳能 Dual Pixel RAW 恢复主帧白切处的高光细节。** 拖入拍摄时已启用双像素 RAW 的 CR2 或 CR3，点击 **合成高光**。程序自动提取主帧和暗帧，默认以固定 **2×** 处理，输出供后续显影的 16 位 Bayer DNG。
 
-![DPRAW 高光恢复 1.0.0 的 Windows 界面](docs/windows-ui.png)
-
 ## Windows 快速开始
 
 1. 在仓库的 **Releases** 中找到 `v1.0.0`，下载并双击 `DPRAW-Highlight-Recovery-1.0.0.exe`。这是 64 位 Windows 单文件版。
